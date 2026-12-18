@@ -223,10 +223,12 @@ export default function BookingDetailPage({ params }: PageProps) {
                   <span>Ground Charge (Owner Share)</span>
                   <span className="font-extrabold text-[#241c3d]">₹{selectedBooking.groundCharge}</span>
                 </div>
-                <div className="flex justify-between border-t border-[#f8f7fd] pt-2">
-                  <span>Platform Fee (Booking Charge)</span>
-                  <span className="font-extrabold text-[#241c3d]">₹{selectedBooking.platformFee}</span>
-                </div>
+                {selectedBooking.platformFee > 0 && (
+                  <div className="flex justify-between border-t border-[#f8f7fd] pt-2">
+                    <span>Platform Fee (Booking Charge)</span>
+                    <span className="font-extrabold text-[#241c3d]">₹{selectedBooking.platformFee}</span>
+                  </div>
+                )}
                 <div className="flex justify-between border-t border-[#f8f7fd] pt-2">
                   <span>Deposit Amount</span>
                   <span className="font-extrabold text-[#241c3d]">₹{selectedBooking.depositAmount}</span>
